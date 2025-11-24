@@ -218,9 +218,19 @@ export const getMetalLbLink = (ocpVersion?: string) =>
 export const getClusterObservabilityLink = (ocpVersion?: string) =>
   `https://docs.redhat.com/en/documentation/openshift_container_platform/${getDocsOpenshiftVersion(
     ocpVersion,
-  )}/html/cluster_observability_operator/cluster-observability-operator-overview`;
+  )}/html/logging/about-logging`;
 
 export const getNumaResourcesLink = (ocpVersion?: string) =>
   `https://docs.redhat.com/en/documentation/openshift_container_platform/${getDocsOpenshiftVersion(
     ocpVersion,
   )}/html/scalability_and_performance/cnf-numa-aware-scheduling`;
+
+export const getLokiLink = (ocpVersion?: string) =>
+  `https://docs.redhat.com/en/documentation/openshift_container_platform/${getDocsOpenshiftVersion(
+    ocpVersion,
+  )}/html/logging/about-logging`;
+
+export const getLoggingLink = (ocpVersion?: string) =>
+  `https://docs.redhat.com/en/documentation/openshift_container_platform/${getDocsOpenshiftVersion(
+    ocpVersion,
+  )}/html/logging/about-logging`;

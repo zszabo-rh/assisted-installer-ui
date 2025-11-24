@@ -39,16 +39,34 @@ export const getNewOperators = (
     return Array.from(uniqueOps);
   }
 
-  const newOperators = currentOperators.filter((op) => op !== operatorId);
-  // uncheck unneeded not-standalone dependencies too
-  const notStandaloneDeps = dependencies
-    .filter((dep) => opSpecs[dep]?.notStandalone)
-    .filter((dep) =>
-      // some other operator may still depend on the not-standalone operator
-      newOperators.every((op) => !getOperatorDependencies(op, preflightRequirements).includes(dep)),
-    );
+  let newOperators = currentOperators.filter((op) => op !== operatorId);
+  
+  // Recursively remove not-standalone dependencies that are no longer needed
+  let changed = true;
+  while (changed) {
+    changed = false;
+    const operatorsToRemove: string[] = [];
+    
+    // Check each operator to see if it's a not-standalone dependency that should be removed
+    for (const op of newOperators) {
+      if (opSpecs[op]?.notStandalone) {
+        // Check if any remaining operator depends on this one
+        const isNeeded = newOperators.some((remainingOp) => 
+          remainingOp !== op && 
+          getOperatorDependencies(remainingOp, preflightRequirements).includes(op)
+        );
+        
+        if (!isNeeded) {
+          operatorsToRemove.push(op);
+          changed = true;
+        }
+      }
+    }
+    
+    newOperators = newOperators.filter((op) => !operatorsToRemove.includes(op));
+  }
 
-  return currentOperators.filter((op) => op !== operatorId && !notStandaloneDeps.includes(op));
+  return newOperators;
 };
 
 const getBundleOperators = (

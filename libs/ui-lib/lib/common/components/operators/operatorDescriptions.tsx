@@ -68,3 +68,9 @@ export const DESCRIPTION_OADP =
 
 export const DESCRIPTION_METALLB =
   'Provides load balancer services for bare metal OpenShift clusters.';
+
+export const DESCRIPTION_LOKI =
+  'Provides log storage and aggregation for cluster observability and logging.';
+
+export const DESCRIPTION_LOGGING =
+  'Collects and forwards cluster logs to configured log stores.';

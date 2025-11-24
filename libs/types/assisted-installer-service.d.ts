@@ -205,17 +205,17 @@ export interface Cluster {
    * Status of the OpenShift cluster.
    */
   status:
-    | 'insufficient'
-    | 'ready'
-    | 'error'
-    | 'preparing-for-installation'
-    | 'pending-for-input'
-    | 'installing'
-    | 'finalizing'
-    | 'installed'
-    | 'adding-hosts'
-    | 'cancelled'
-    | 'installing-pending-user-action';
+  | 'insufficient'
+  | 'ready'
+  | 'error'
+  | 'preparing-for-installation'
+  | 'pending-for-input'
+  | 'installing'
+  | 'finalizing'
+  | 'installed'
+  | 'adding-hosts'
+  | 'cancelled'
+  | 'installing-pending-user-action';
   /**
    * Additional information pertaining to the status of the OpenShift cluster.
    */
@@ -342,15 +342,15 @@ export interface Cluster {
    * Enable/disable hyperthreading on master nodes, arbiter nodes, worker nodes, or a combination of them.
    */
   hyperthreading?:
-    | 'none'
-    | 'masters'
-    | 'arbiters'
-    | 'workers'
-    | 'masters,arbiters'
-    | 'masters,workers'
-    | 'arbiters,workers'
-    | 'masters,arbiters,workers'
-    | 'all';
+  | 'none'
+  | 'masters'
+  | 'arbiters'
+  | 'workers'
+  | 'masters,arbiters'
+  | 'masters,workers'
+  | 'arbiters,workers'
+  | 'masters,arbiters,workers'
+  | 'all';
   /**
    * JSON-formatted string containing the usage information by feature name
    */
@@ -494,15 +494,15 @@ export interface ClusterCreateParams {
    * Enable/disable hyperthreading on master nodes, arbiter nodes, worker nodes, or a combination of them.
    */
   hyperthreading?:
-    | 'none'
-    | 'masters'
-    | 'arbiters'
-    | 'workers'
-    | 'masters,arbiters'
-    | 'masters,workers'
-    | 'arbiters,workers'
-    | 'masters,arbiters,workers'
-    | 'all';
+  | 'none'
+  | 'masters'
+  | 'arbiters'
+  | 'workers'
+  | 'masters,arbiters'
+  | 'masters,workers'
+  | 'arbiters,workers'
+  | 'masters,arbiters,workers'
+  | 'all';
   /**
    * The desired network type used.
    */
@@ -686,7 +686,9 @@ export type ClusterValidationId =
   | 'cluster-observability-requirements-satisfied'
   | 'numa-resources-requirements-satisfied'
   | 'oadp-requirements-satisfied'
-  | 'metallb-requirements-satisfied';
+  | 'metallb-requirements-satisfied'
+  | 'loki-requirements-satisfied'
+  | 'openshift-logging-requirements-satisfied';
 export interface CompletionParams {
   isSuccess: boolean;
   errorInfo?: string;
@@ -878,15 +880,15 @@ export interface DiskEncryption {
    * Enable/disable disk encryption on master nodes, arbiter nodes, worker nodes, or a combination of them.
    */
   enableOn?:
-    | 'none'
-    | 'masters'
-    | 'arbiters'
-    | 'workers'
-    | 'masters,arbiters'
-    | 'masters,workers'
-    | 'arbiters,workers'
-    | 'masters,arbiters,workers'
-    | 'all';
+  | 'none'
+  | 'masters'
+  | 'arbiters'
+  | 'workers'
+  | 'masters,arbiters'
+  | 'masters,workers'
+  | 'arbiters,workers'
+  | 'masters,arbiters,workers'
+  | 'all';
   /**
    * The disk encryption mode to use.
    */
@@ -1099,7 +1101,9 @@ export type FeatureSupportLevelId =
   | 'CLUSTER_OBSERVABILITY'
   | 'NUMA_RESOURCES'
   | 'OADP'
-  | 'METALLB';
+  | 'METALLB'
+  | 'LOKI'
+  | 'LOGGING';
 /**
  * Cluster finalizing stage managed by controller
  */
@@ -1165,34 +1169,34 @@ export interface Host {
    */
   infraEnvId?: string; // uuid
   status:
-    | 'discovering'
-    | 'known'
-    | 'disconnected'
-    | 'insufficient'
-    | 'disabled'
-    | 'preparing-for-installation'
-    | 'preparing-failed'
-    | 'preparing-successful'
-    | 'pending-for-input'
-    | 'installing'
-    | 'installing-in-progress'
-    | 'installing-pending-user-action'
-    | 'resetting-pending-user-action'
-    | 'installed'
-    | 'error'
-    | 'resetting'
-    | 'added-to-existing-cluster'
-    | 'cancelled'
-    | 'binding'
-    | 'unbinding'
-    | 'unbinding-pending-user-action'
-    | 'known-unbound'
-    | 'disconnected-unbound'
-    | 'insufficient-unbound'
-    | 'disabled-unbound'
-    | 'discovering-unbound'
-    | 'reclaiming'
-    | 'reclaiming-rebooting';
+  | 'discovering'
+  | 'known'
+  | 'disconnected'
+  | 'insufficient'
+  | 'disabled'
+  | 'preparing-for-installation'
+  | 'preparing-failed'
+  | 'preparing-successful'
+  | 'pending-for-input'
+  | 'installing'
+  | 'installing-in-progress'
+  | 'installing-pending-user-action'
+  | 'resetting-pending-user-action'
+  | 'installed'
+  | 'error'
+  | 'resetting'
+  | 'added-to-existing-cluster'
+  | 'cancelled'
+  | 'binding'
+  | 'unbinding'
+  | 'unbinding-pending-user-action'
+  | 'known-unbound'
+  | 'disconnected-unbound'
+  | 'insufficient-unbound'
+  | 'disabled-unbound'
+  | 'discovering-unbound'
+  | 'reclaiming'
+  | 'reclaiming-rebooting';
   statusInfo: string;
   /**
    * JSON-formatted string containing the validation results for each validation id grouped by category (network, hardware, etc.)
@@ -1372,34 +1376,34 @@ export interface HostRegistrationResponse {
    */
   infraEnvId?: string; // uuid
   status:
-    | 'discovering'
-    | 'known'
-    | 'disconnected'
-    | 'insufficient'
-    | 'disabled'
-    | 'preparing-for-installation'
-    | 'preparing-failed'
-    | 'preparing-successful'
-    | 'pending-for-input'
-    | 'installing'
-    | 'installing-in-progress'
-    | 'installing-pending-user-action'
-    | 'resetting-pending-user-action'
-    | 'installed'
-    | 'error'
-    | 'resetting'
-    | 'added-to-existing-cluster'
-    | 'cancelled'
-    | 'binding'
-    | 'unbinding'
-    | 'unbinding-pending-user-action'
-    | 'known-unbound'
-    | 'disconnected-unbound'
-    | 'insufficient-unbound'
-    | 'disabled-unbound'
-    | 'discovering-unbound'
-    | 'reclaiming'
-    | 'reclaiming-rebooting';
+  | 'discovering'
+  | 'known'
+  | 'disconnected'
+  | 'insufficient'
+  | 'disabled'
+  | 'preparing-for-installation'
+  | 'preparing-failed'
+  | 'preparing-successful'
+  | 'pending-for-input'
+  | 'installing'
+  | 'installing-in-progress'
+  | 'installing-pending-user-action'
+  | 'resetting-pending-user-action'
+  | 'installed'
+  | 'error'
+  | 'resetting'
+  | 'added-to-existing-cluster'
+  | 'cancelled'
+  | 'binding'
+  | 'unbinding'
+  | 'unbinding-pending-user-action'
+  | 'known-unbound'
+  | 'disconnected-unbound'
+  | 'insufficient-unbound'
+  | 'disabled-unbound'
+  | 'discovering-unbound'
+  | 'reclaiming'
+  | 'reclaiming-rebooting';
   statusInfo: string;
   /**
    * JSON-formatted string containing the validation results for each validation id grouped by category (network, hardware, etc.)
@@ -1664,7 +1668,9 @@ export type HostValidationId =
   | 'cluster-observability-requirements-satisfied'
   | 'numa-resources-requirements-satisfied'
   | 'oadp-requirements-satisfied'
-  | 'metallb-requirements-satisfied';
+  | 'metallb-requirements-satisfied'
+  | 'loki-requirements-satisfied'
+  | 'openshift-logging-requirements-satisfied';
 /**
  * Explicit ignition endpoint overrides the default ignition endpoint.
  */
@@ -2830,15 +2836,15 @@ export interface V2ClusterUpdateParams {
    * Enable/disable hyperthreading on master nodes, arbiter nodes, worker nodes, or a combination of them.
    */
   hyperthreading?:
-    | 'none'
-    | 'masters'
-    | 'arbiters'
-    | 'workers'
-    | 'masters,arbiters'
-    | 'masters,workers'
-    | 'arbiters,workers'
-    | 'masters,arbiters,workers'
-    | 'all';
+  | 'none'
+  | 'masters'
+  | 'arbiters'
+  | 'workers'
+  | 'masters,arbiters'
+  | 'masters,workers'
+  | 'arbiters,workers'
+  | 'masters,arbiters,workers'
+  | 'all';
   /**
    * The desired network type used.
    */

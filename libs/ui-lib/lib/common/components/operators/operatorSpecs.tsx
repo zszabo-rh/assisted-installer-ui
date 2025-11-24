@@ -27,6 +27,8 @@ import {
   OPERATOR_NAME_NUMA_RESOURCES,
   OPERATOR_NAME_OADP,
   OPERATOR_NAME_METALLB,
+  OPERATOR_NAME_LOKI,
+  OPERATOR_NAME_LOGGING,
 } from '../../config/constants';
 import { ExternalLink } from '../ui';
 import {
@@ -36,6 +38,8 @@ import {
   getClusterObservabilityLink,
   getKmmDocsLink,
   getKubeDeschedulerLink,
+  getLokiLink,
+  getLoggingLink,
   getLsoLink,
   getLvmsDocsLink,
   getMceDocsLink,
@@ -86,6 +90,8 @@ import {
   DESCRIPTION_NUMA_RESOURCES,
   DESCRIPTION_OADP,
   DESCRIPTION_METALLB,
+  DESCRIPTION_LOKI,
+  DESCRIPTION_LOGGING,
 } from './operatorDescriptions';
 
 // TODO check if it's unused and it can be deleted in favor of "isMajorMinorVersionEqualOrGreater"
@@ -473,8 +479,35 @@ export const getOperatorSpecs = (
             </ExternalLink>
           </>
         ),
-        notStandalone: true,
         supportLevel: getFeatureSupportLevel('CLUSTER_OBSERVABILITY'),
+      },
+      {
+        operatorKey: OPERATOR_NAME_LOKI,
+        title: 'Loki Operator',
+        featureId: 'LOKI',
+        descriptionText: DESCRIPTION_LOKI,
+        Description: ({ openshiftVersion, searchTerm }) => (
+          <>
+            <HighlightedText text={DESCRIPTION_LOKI} searchTerm={searchTerm} />{' '}
+            <ExternalLink href={getLokiLink(openshiftVersion)}>Learn more</ExternalLink>
+          </>
+        ),
+        notStandalone: true,
+        supportLevel: getFeatureSupportLevel('LOKI'),
+      },
+      {
+        operatorKey: OPERATOR_NAME_LOGGING,
+        title: 'OpenShift Logging',
+        featureId: 'LOGGING',
+        descriptionText: DESCRIPTION_LOGGING,
+        Description: ({ openshiftVersion, searchTerm }) => (
+          <>
+            <HighlightedText text={DESCRIPTION_LOGGING} searchTerm={searchTerm} />{' '}
+            <ExternalLink href={getLoggingLink(openshiftVersion)}>Learn more</ExternalLink>
+          </>
+        ),
+        notStandalone: true,
+        supportLevel: getFeatureSupportLevel('LOGGING'),
       },
     ],
     [categories[Category.SCHEDULING]]: [
